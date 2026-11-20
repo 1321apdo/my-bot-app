@@ -1,11 +1,119 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>AI Rewards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Credits Center</title>
     <script src="https://telegram.org"></script>
+    <script src='//niphaumeenses.net/vignette.min.js' data-zone='12306845' data-sdk='show_12306845'></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            text-align: center;
+        }
+        .container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .icon { font-size: 48px; margin-bottom: 10px; }
+        h1 { font-size: 22px; margin: 0 0 10px; }
+        p { color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
+        .reward-badge {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { background: #475569; cursor: not-allowed; }
+        #status { margin-top: 15px; font-size: 14px; font-weight: 500; min-height: 20px; }
+    </style>
 </head>
-<body style="background:#0f172a;color:white;text-align:center;padding:50px;">
-    <h2>جاري تجهيز مركز المكافآت...</h2>
+<body>
+    <div class="container">
+        <div class="icon">⚡</div>
+        <h1>Free AI Credits</h1>
+        <div class="reward-badge">+5 Instant AI Prompts</div>
+        <p>Watch a short sponsored ad below to automatically add 5 free AI credits to your Telegram bot account.</p>
+        <button id="watchBtn" class="btn" onclick="triggerAd()">Watch Ad & Claim +5 Credits</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        function triggerAd() {
+            const btn = document.getElementById('watchBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            btn.innerText = "Loading Ad...";
+            status.style.color = "#94a3b8";
+            status.innerText = "Please wait a moment...";
+
+            if (typeof show_12306845 === 'function') {
+                show_12306845().then(() => {
+                    status.style.color = "var(--success)";
+                    status.innerText = "Ad completed! Adding credits to your account...";
+                    
+                    tg.sendData(JSON.stringify({ action: "reward_claimed", points: 5 }));
+                    
+                    setTimeout(() => {
+                        tg.close();
+                    }, 1200);
+                }).catch((err) => {
+                    status.style.color = "var(--error)";
+                    status.innerText = "No ads available right now. Please try again shortly.";
+                    btn.disabled = false;
+                    btn.innerText = "Try Again";
+                });
+            } else {
+                status.style.color = "var(--error)";
+                status.innerText = "Ad SDK is still loading. Tap again in a few seconds.";
+                btn.disabled = false;
+                btn.innerText = "Watch Ad & Claim +5 Credits";
+            }
+        }
+    </script>
 </body>
 </html>
