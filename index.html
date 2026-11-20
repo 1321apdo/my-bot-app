@@ -4,20 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>AI Credits Center</title>
-<script src='//libtl.com/sdk.js' data-zone='12307544' data-sdk='show_12307544'></script>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --primary: #3b82f6;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --success: #10b981;
-            --error: #ef4444;
-        }
+    <script src="https://telegram.org"></script>
+    <script src='//libtl.com/sdk.js' data-zone='12307544' data-sdk='show_12307544'></script>
+    <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background-color: #0f172a;
+            color: #f8fafc;
             margin: 0;
             padding: 20px;
             display: flex;
@@ -27,7 +20,7 @@
             text-align: center;
         }
         .container {
-            background: var(--card-bg);
+            background: #1e293b;
             border-radius: 20px;
             padding: 30px 20px;
             width: 100%;
@@ -37,7 +30,7 @@
         }
         .icon { font-size: 48px; margin-bottom: 10px; }
         h1 { font-size: 22px; margin: 0 0 10px; }
-        p { color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
+        p { color: #94a3b8; font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
         .reward-badge {
             background: rgba(59, 130, 246, 0.15);
             color: #60a5fa;
@@ -49,7 +42,7 @@
             margin-bottom: 20px;
         }
         .btn {
-            background: var(--primary);
+            background: #3b82f6;
             color: white;
             border: none;
             padding: 16px;
@@ -80,6 +73,23 @@
         tg.ready();
         tg.expand();
 
+        // تشغيل الإعلان البيني التلقائي لزيادة الأرباح
+        window.addEventListener('load', () => {
+            if (typeof show_12307544 === 'function') {
+                show_12307544({
+                    type: 'inApp',
+                    inAppSettings: {
+                        frequency: 2,
+                        capping: 0.1,
+                        interval: 30,
+                        timeout: 5,
+                        everyPage: false
+                    }
+                });
+            }
+        });
+
+        // تشغيل الإعلان بمكافأة عند ضغط الزر
         function triggerAd() {
             const btn = document.getElementById('watchBtn');
             const status = document.getElementById('status');
@@ -89,25 +99,29 @@
             status.style.color = "#94a3b8";
             status.innerText = "Please wait a moment...";
 
-            if (typeof show_12306845 === 'function') {
-                show_12306845().then(() => {
-                    status.style.color = "var(--success)";
-                    status.innerText = "Ad completed! Adding credits to your account...";
-                    
+            if (typeof show_12307544 === 'function') {
+                show_12307544().then(() => {
+                    status.style.color = "#10b981";
+                    status.innerText = "Ad completed! Adding credits...";
                     tg.sendData(JSON.stringify({ action: "reward_claimed", points: 5 }));
-                    
-                    setTimeout(() => {
-                        tg.close();
-                    }, 1200);
-                }).catch((err) => {
-                    status.style.color = "var(--error)";
-                    status.innerText = "No ads available right now. Please try again shortly.";
-                    btn.disabled = false;
-                    btn.innerText = "Try Again";
+                    setTimeout(() => { tg.close(); }, 1200);
+                }).catch(() => {
+                    // خطة بديلة: تشغيل إعلان منبثق بمكافأة في حال تعذر البيني
+                    show_12307544('pop').then(() => {
+                        status.style.color = "#10b981";
+                        status.innerText = "Ad completed! Adding credits...";
+                        tg.sendData(JSON.stringify({ action: "reward_claimed", points: 5 }));
+                        setTimeout(() => { tg.close(); }, 1200);
+                    }).catch(() => {
+                        status.style.color = "#ef4444";
+                        status.innerText = "No ads available right now. Try again shortly.";
+                        btn.disabled = false;
+                        btn.innerText = "Try Again";
+                    });
                 });
             } else {
-                status.style.color = "var(--error)";
-                status.innerText = "Ad SDK is still loading. Tap again in a few seconds.";
+                status.style.color = "#ef4444";
+                status.innerText = "Ad SDK is loading. Tap again in 3 seconds.";
                 btn.disabled = false;
                 btn.innerText = "Watch Ad & Claim +5 Credits";
             }
