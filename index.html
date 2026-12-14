@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>AI Credits Center</title>
     <script src="https://telegram.org"></script>
-    <script src='https://libtl.com' data-zone='12307544' data-sdk='show_12307544'></script>
+    <script src='//libtl.com/sdk.js' data-zone='12307544' data-sdk='show_12307544'></script>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -73,6 +73,7 @@
         tg.ready();
         tg.expand();
 
+        // تشغيل الإعلان البيني التلقائي لزيادة الأرباح
         window.addEventListener('load', () => {
             if (typeof show_12307544 === 'function') {
                 show_12307544({
@@ -88,6 +89,7 @@
             }
         });
 
+        // تشغيل الإعلان بمكافأة عند ضغط الزر
         function triggerAd() {
             const btn = document.getElementById('watchBtn');
             const status = document.getElementById('status');
@@ -104,6 +106,7 @@
                     tg.sendData(JSON.stringify({ action: "reward_claimed", points: 5 }));
                     setTimeout(() => { tg.close(); }, 1200);
                 }).catch(() => {
+                    // خطة بديلة: تشغيل إعلان منبثق بمكافأة في حال تعذر البيني
                     show_12307544('pop').then(() => {
                         status.style.color = "#10b981";
                         status.innerText = "Ad completed! Adding credits...";
